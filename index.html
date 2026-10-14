@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>jor.dev style guide</title>
+  <meta name="description" content="The logo, colors, typography and components shared by every jor.dev project, with the CSS tokens to use them." />
+  <link rel="canonical" href="https://brand.jor.dev/" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f3f3f3" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121417" media="(prefers-color-scheme: dark)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://brand.jor.dev/" />
+  <meta property="og:title" content="jor.dev style guide" />
+  <meta property="og:description" content="The logo, colors, typography and components shared by every jor.dev project." />
+  <meta property="og:image" content="https://brand.jor.dev/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="jor.dev style guide, with the Jor.dev wordmark" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="jor.dev style guide" />
+  <meta name="twitter:description" content="The logo, colors, typography and components shared by every jor.dev project." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="icon" type="image/x-icon" sizes="32x32" href="./favicon.ico" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <link rel="preload" href="./fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="./fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./tokens.css" />
+  <link rel="stylesheet" href="./base.css" />
+  <script src="./theme.js"></script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "jor.dev style guide",
+      "url": "https://brand.jor.dev/",
+      "description": "The logo, colors, typography and components shared by every jor.dev project, with the CSS tokens to use them.",
+      "author": {
+        "@type": "Person",
+        "name": "Jor Sanders",
+        "url": "https://jor.dev"
+      }
+    }
+  </script>
+  <style>
+    body {
+      padding: var(--space-8) var(--space-4) var(--space-16);
+    }
+
+    .page {
+      width: 100%;
+      max-width: var(--content-width);
+      margin: 0 auto;
+    }
+
+    .page,
+    #main {
+      display: grid;
+      gap: var(--space-16);
+    }
+
+    .page > *,
+    #main > * {
+      min-width: 0;
+    }
+
+    .site-header {
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .intro h1 {
+      margin-bottom: var(--space-3);
+    }
+
+    .intro p {
+      font-size: var(--text-lg);
+      font-weight: 300;
+      color: var(--text-muted);
+    }
+
+    section > h2 {
+      padding-bottom: var(--space-3);
+      margin-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border);
+    }
+
+    section > p {
+      margin-bottom: var(--space-6);
+    }
+
+    .grid {
+      display: grid;
+      gap: var(--space-4);
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    }
+
+    .panel {
+      display: grid;
+      place-items: center;
+      gap: var(--space-4);
+      padding: var(--space-8);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+
+    .panel-light {
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .panel-dark {
+      background: #121417;
+      color: #e8eaed;
+    }
+
+    .panel img {
+      height: 4rem;
+      width: auto;
+    }
+
+    .panel img.wide {
+      height: 3rem;
+    }
+
+    .panel-label {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      opacity: 0.6;
+    }
+
+    .sizes {
+      display: flex;
+      align-items: flex-end;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+    }
+
+    .sizes figure {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+    }
+
+    .rules {
+      display: grid;
+      gap: var(--space-2);
+      padding-left: 1.25em;
+    }
+
+    .swatches {
+      display: grid;
+      gap: var(--space-4);
+      grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+    }
+
+    .swatch {
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface);
+      font-size: var(--text-xs);
+    }
+
+    .swatch-color {
+      height: 4.5rem;
+      display: flex;
+      align-items: flex-end;
+      padding: var(--space-2) var(--space-3);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .swatch-meta {
+      display: grid;
+      gap: var(--space-1);
+      padding: var(--space-3);
+    }
+
+    .swatch-meta strong {
+      font-size: var(--text-sm);
+    }
+
+    .swatch-meta code {
+      width: fit-content;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--text-sm);
+    }
+
+    th,
+    td {
+      padding: var(--space-2) var(--space-3);
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pass {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .specimen {
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    .specimen-row {
+      display: grid;
+      gap: var(--space-2);
+      padding-bottom: var(--space-6);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .specimen-row:last-child {
+      border-bottom: 0;
+    }
+
+    .specimen-row .meta {
+      font-size: var(--text-xs);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .display {
+      font-size: var(--text-2xl);
+      font-weight: 700;
+      letter-spacing: var(--tracking-heading);
+      line-height: var(--leading-tight);
+    }
+
+    .specimen-h2,
+    .specimen-h3 {
+      font-size: var(--text-xl);
+      font-weight: 700;
+      letter-spacing: var(--tracking-heading);
+      line-height: var(--leading-tight);
+    }
+
+    .specimen-h3 {
+      font-size: var(--text-lg);
+      font-weight: 600;
+    }
+
+    .label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .weights {
+      display: flex;
+      gap: var(--space-6);
+      flex-wrap: wrap;
+      font-size: var(--text-xl);
+    }
+
+    .spacing-scale {
+      display: grid;
+      gap: var(--space-2);
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+    }
+
+    .spacing-scale div {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+    }
+
+    .spacing-scale i {
+      display: block;
+      height: 0.75rem;
+      background: var(--primary-fill);
+      border-radius: var(--radius-sm);
+    }
+
+    .radii {
+      display: flex;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+      font-size: var(--text-xs);
+      font-family: var(--font-mono);
+    }
+
+    .radii figure {
+      display: grid;
+      gap: var(--space-2);
+      justify-items: center;
+    }
+
+    .radii i {
+      display: block;
+      width: 4rem;
+      height: 4rem;
+      background: var(--surface);
+      border: 2px solid var(--primary);
+    }
+
+    .component-row {
+      display: flex;
+      gap: var(--space-3);
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: var(--space-6);
+    }
+
+    .form-demo {
+      display: grid;
+      gap: var(--space-4);
+      max-width: 24rem;
+    }
+
+    .card h3 {
+      margin-bottom: var(--space-2);
+    }
+
+    .card p {
+      font-size: var(--text-sm);
+      line-height: var(--leading-loose);
+      color: var(--text-muted);
+    }
+
+    .dont {
+      color: var(--secondary);
+    }
+  </style>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page">
+    <header class="site-header">
+      <a class="brand-link" href="https://jor.dev">
+        <img class="only-light" src="./logo/wordmark.svg" alt="jor.dev" />
+        <img class="only-dark" src="./logo/wordmark-on-dark.svg" alt="jor.dev" />
+      </a>
+      <div class="theme-picker" role="group" aria-label="Color scheme">
+        <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+        <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="intro">
+        <h1>Style guide</h1>
+        <p>One look for every jor.dev project. The minimal layout, Montserrat and the text colors come from the resume, the accent colors come from the PS Battery icon.</p>
+      </section>
+
+      <section id="principles">
+        <h2>Principles</h2>
+        <ul class="rules">
+          <li><strong>Minimal.</strong> Whitespace does the layout work. Hairline borders, one soft shadow, no gradients, no decoration that does not carry meaning.</li>
+          <li><strong>Color is sparse.</strong> Pages are ink on paper, or light text on near black. Turquoise marks what is interactive, pink is the dot and the occasional secondary accent, yellow appears rarely as a highlight.</li>
+          <li><strong>Type does the talking.</strong> Bold sentence case headings, small airy body text, four weights of one typeface. A title starts with one capital letter and that is it: never all caps, never title case.</li>
+          <li><strong>Dark mode everywhere</strong>, following the system setting. The one exception is the resume, which is an A4 sheet and always stays light.</li>
+          <li><strong>Accessible.</strong> WCAG AA contrast in both modes, visible focus rings, never color alone to convey meaning.</li>
+        </ul>
+      </section>
+
+      <section id="logo">
+        <h2>Logo</h2>
+        <p>The mark is Jor over dev in Space Mono Bold, all turquoise, with the pink dot from jor.dev sitting between the lines. The wordmark is the same thing on one line: Jor in turquoise, a pink period, dev in the text color.</p>
+        <div class="grid">
+          <div class="panel panel-light">
+            <img src="./logo/mark.svg" alt="jor.dev mark, Jor over dev in turquoise with a pink dot" />
+            <span class="panel-label">mark.svg</span>
+          </div>
+          <div class="panel panel-dark">
+            <img src="./logo/mark.svg" alt="" aria-hidden="true" />
+            <span class="panel-label">mark.svg on dark</span>
+          </div>
+          <div class="panel panel-light">
+            <img src="./logo/icon.svg" alt="jor.dev app icon, the mark on a charcoal rounded tile" />
+            <span class="panel-label">icon.svg</span>
+          </div>
+          <div class="panel panel-light">
+            <img src="./logo/mark-mono.svg" alt="single color mark" style="color: #141414" />
+            <span class="panel-label">mark-mono.svg (currentColor)</span>
+          </div>
+          <div class="panel panel-light">
+            <img src="./logo/wordmark.svg" alt="Jor.dev wordmark" class="wide" />
+            <span class="panel-label">wordmark.svg</span>
+          </div>
+          <div class="panel panel-dark">
+            <img src="./logo/wordmark-on-dark.svg" alt="" aria-hidden="true" class="wide" />
+            <span class="panel-label">wordmark-on-dark.svg</span>
+          </div>
+        </div>
+        <h3 style="margin: var(--space-8) 0 var(--space-4)">Icon at small sizes</h3>
+        <div class="sizes">
+          <figure><img src="./logo/png/favicon-16x16.png" alt="" width="16" height="16" /><figcaption>16</figcaption></figure>
+          <figure><img src="./logo/png/favicon-32x32.png" alt="" width="32" height="32" /><figcaption>32</figcaption></figure>
+          <figure><img src="./logo/png/icon-192.png" alt="" width="64" height="64" /><figcaption>64</figcaption></figure>
+          <figure><img src="./logo/png/apple-touch-icon.png" alt="" width="180" height="180" /><figcaption>180</figcaption></figure>
+        </div>
+        <h3 style="margin: var(--space-8) 0 var(--space-4)">Rules</h3>
+        <ul class="rules">
+          <li>Use <code>icon.svg</code> and the PNGs in <code>logo/png/</code> for favicons and app icons. The dark tile keeps the mark readable on any background.</li>
+          <li>Use <code>mark.svg</code> on dark surfaces and on light surfaces where it is decorative. For a mark that must carry contrast on light, use <code>mark-mono.svg</code> in ink.</li>
+          <li>Use the wordmark in headers and footers. Its dev takes the page text color, so it fits light and dark.</li>
+          <li>Keep clear space around the logo equal to the height of the pink dot.</li>
+          <li><span class="dont">Do not</span> recolor the dot, move it, rotate the mark, add outlines or shadows, or set the logo in another typeface. The logo is always Space Mono Bold with a capital J.</li>
+          <li>Rebuild with <code>npm run build:logos</code> and <code>npm run export:png</code> when something changes.</li>
+        </ul>
+      </section>
+
+      <section id="colors">
+        <h2>Colors</h2>
+        <p>Turquoise is primary, pink is secondary, yellow is for highlights only. The bright brand tones are fills. For text on light backgrounds use the 700 tones, in dark mode the bright tones are the text colors. Text itself is the resume ink, and ink at 75 percent for secondary text.</p>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-color" style="background: #3dd6cf; color: #1a1d21">Turquoise</div>
+            <div class="swatch-meta"><strong>--turquoise</strong><code>#3dd6cf</code><span>Primary. Fills, dark mode text and links.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #0e918c; color: #141414">Turquoise 600</div>
+            <div class="swatch-meta"><strong>--turquoise-600</strong><code>#0e918c</code><span>Icon detail color. Borders, focus rings, large text.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #0b7a75; color: #ffffff">Turquoise 700</div>
+            <div class="swatch-meta"><strong>--turquoise-700</strong><code>#0b7a75</code><span>Light mode text and links.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #f06aa5; color: #1a1d21">Pink</div>
+            <div class="swatch-meta"><strong>--pink</strong><code>#f06aa5</code><span>Secondary. Fills, the logo dot, dark mode accents.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #c4367a; color: #ffffff">Pink 700</div>
+            <div class="swatch-meta"><strong>--pink-700</strong><code>#c4367a</code><span>Light mode secondary text.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #ffcc33; color: #1a1d21">Yellow</div>
+            <div class="swatch-meta"><strong>--yellow</strong><code>#ffcc33</code><span>Highlight fill only. Badges, notifications, marked text.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #8a6a00; color: #ffffff">Yellow 700</div>
+            <div class="swatch-meta"><strong>--yellow-700</strong><code>#8a6a00</code><span>Only if yellow text is unavoidable on light.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #141414; color: #e8eaed">Ink</div>
+            <div class="swatch-meta"><strong>--ink</strong><code>#141414</code><span>The resume text color. Light mode text, text on colored fills.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #1a1d21; color: #e8eaed">Charcoal</div>
+            <div class="swatch-meta"><strong>--charcoal</strong><code>#1a1d21</code><span>The icon tile and dark mode cards.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #121417; color: #e8eaed">Dark background</div>
+            <div class="swatch-meta"><strong>--bg (dark)</strong><code>#121417</code><span>Page background in dark mode.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #f3f3f3; color: #1a1d21; border-bottom: 1px solid var(--border)">Paper</div>
+            <div class="swatch-meta"><strong>--paper</strong><code>#f3f3f3</code><span>Page background in light mode, white for cards.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #4c4c4c; color: #ffffff">Muted light</div>
+            <div class="swatch-meta"><strong>--text-muted</strong><code>rgba(20, 20, 20, 0.75)</code><span>Secondary text in light mode, like the resume body text.</span></div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background: #acaeb1; color: #141414">Muted dark</div>
+            <div class="swatch-meta"><strong>--text-muted (dark)</strong><code>rgba(232, 234, 237, 0.72)</code><span>Secondary text in dark mode.</span></div>
+          </div>
+        </div>
+        <h3 id="contrast-heading" style="margin: var(--space-8) 0 var(--space-4)">Contrast (WCAG AA needs 4.5:1 for text)</h3>
+        <table aria-labelledby="contrast-heading">
+          <thead>
+            <tr><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">Use</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Turquoise 700</td><td>Paper</td><td class="pass">4.67</td><td>Links and primary text, light mode</td></tr>
+            <tr><td>Pink 700</td><td>Paper</td><td class="pass">4.55</td><td>Secondary text, light mode</td></tr>
+            <tr><td>Ink</td><td>Paper</td><td class="pass">16.60</td><td>Body text, light mode</td></tr>
+            <tr><td>Muted light</td><td>Paper</td><td class="pass">7.74</td><td>Muted text, light mode</td></tr>
+            <tr><td>Turquoise</td><td>Dark background</td><td class="pass">10.30</td><td>Links and primary text, dark mode</td></tr>
+            <tr><td>Pink</td><td>Dark background</td><td class="pass">6.42</td><td>Secondary text, dark mode</td></tr>
+            <tr><td>Muted dark</td><td>Charcoal</td><td class="pass">7.85</td><td>Muted text on dark cards</td></tr>
+            <tr><td>Ink</td><td>Turquoise</td><td class="pass">10.28</td><td>Text on primary buttons</td></tr>
+            <tr><td>Ink</td><td>Pink</td><td class="pass">6.41</td><td>Text on secondary buttons</td></tr>
+            <tr><td>Ink</td><td>Yellow</td><td class="pass">12.23</td><td>Text on highlight badges</td></tr>
+            <tr><td>Turquoise</td><td>White</td><td>1.79</td><td>Never as text on light</td></tr>
+            <tr><td>Pink</td><td>White</td><td>2.87</td><td>Never as text on light</td></tr>
+            <tr><td>Yellow</td><td>White</td><td>1.51</td><td>Never as text on light</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="typography">
+        <h2>Typography</h2>
+        <p>Montserrat in four weights, self hosted. Headings are bold and in sentence case, body text is small and airy. Keep lines under 65 characters. Space Mono, the logo typeface, is the monospace font for code.</p>
+        <div class="specimen">
+          <div class="specimen-row">
+            <span class="meta">h1, display: 2.25rem, 700, tracking 0.025em</span>
+            <span class="display">Jor Sanders is a web developer</span>
+          </div>
+          <div class="specimen-row">
+            <span class="meta">h2, section heading: 1.5rem, 700, tracking 0.025em</span>
+            <span class="specimen-h2">Experience and education</span>
+          </div>
+          <div class="specimen-row">
+            <span class="meta">h3, sub heading: 1.25rem, 600, tracking 0.025em</span>
+            <span class="specimen-h3">Frontend developer at NOS</span>
+          </div>
+          <div class="specimen-row">
+            <span class="meta">label: 0.8125rem, 600, muted, for table headers and form labels</span>
+            <span class="label">Web developer</span>
+          </div>
+          <div class="specimen-row">
+            <span class="meta">body: 1rem, 400, line height 1.6</span>
+            <p>A team oriented developer, always available to help with or answer any questions. I also love diving into complex problems and finding a practical solution for the team to use.</p>
+          </div>
+          <div class="specimen-row">
+            <span class="meta">small: 0.8125rem, 400, line height 1.85, muted</span>
+            <p style="font-size: var(--text-sm); line-height: var(--leading-loose)" class="muted">Smaller supporting text, like the contact lines and skills on the resume. Generous line height keeps it readable.</p>
+          </div>
+          <div class="specimen-row">
+            <span class="meta">mono: Space Mono 400 and 700, for code and the logo</span>
+            <code style="font-size: var(--text-base)">npm run build:logos</code>
+          </div>
+          <div class="specimen-row">
+            <span class="meta">weights</span>
+            <div class="weights">
+              <span style="font-weight: 300">Light 300</span>
+              <span style="font-weight: 400">Regular 400</span>
+              <span style="font-weight: 600">SemiBold 600</span>
+              <span style="font-weight: 700">Bold 700</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="spacing">
+        <h2>Spacing and shape</h2>
+        <p>A 0.25rem spacing scale. Corners are barely rounded on cards and inputs, fully rounded on buttons and badges, and 22 percent on the app icon.</p>
+        <div class="grid">
+          <div class="spacing-scale">
+            <div><i style="width: 0.25rem"></i>--space-1 0.25rem</div>
+            <div><i style="width: 0.5rem"></i>--space-2 0.5rem</div>
+            <div><i style="width: 0.75rem"></i>--space-3 0.75rem</div>
+            <div><i style="width: 1rem"></i>--space-4 1rem</div>
+            <div><i style="width: 1.5rem"></i>--space-6 1.5rem</div>
+            <div><i style="width: 2rem"></i>--space-8 2rem</div>
+            <div><i style="width: 2.5rem"></i>--space-10 2.5rem</div>
+            <div><i style="width: 3rem"></i>--space-12 3rem</div>
+            <div><i style="width: 4rem"></i>--space-16 4rem</div>
+          </div>
+          <div class="radii">
+            <figure><i style="border-radius: var(--radius-sm)"></i><figcaption>--radius-sm</figcaption></figure>
+            <figure><i style="border-radius: var(--radius)"></i><figcaption>--radius</figcaption></figure>
+            <figure><i style="border-radius: var(--radius-lg)"></i><figcaption>--radius-lg</figcaption></figure>
+            <figure><i style="border-radius: var(--radius-full)"></i><figcaption>--radius-full</figcaption></figure>
+          </div>
+        </div>
+      </section>
+
+      <section id="components">
+        <h2>Components</h2>
+        <p>Small set of classes from base.css. Enough for the tools and game pages, nothing more.</p>
+        <div class="component-row">
+          <button class="button" type="button">Primary action</button>
+          <button class="button button-secondary" type="button">Secondary</button>
+          <button class="button button-outline" type="button">Outline</button>
+          <button class="button" type="button" disabled>Disabled</button>
+        </div>
+        <div class="component-row">
+          <span class="badge">New</span>
+          <span class="badge badge-primary">Primary</span>
+          <span class="badge badge-secondary">Secondary</span>
+          <a href="#components">A text link</a>
+          <span>Text with <mark style="background: var(--highlight); color: var(--on-highlight); padding: 0 0.2em; border-radius: var(--radius-sm)">a highlight</mark> inside.</span>
+        </div>
+        <div class="grid">
+          <form class="form-demo card" onsubmit="return false">
+            <label class="field">
+              <span>Name</span>
+              <input type="text" placeholder="Jor" />
+            </label>
+            <label class="field">
+              <span>Type</span>
+              <select>
+                <option>Text or URL</option>
+                <option>Wi-Fi network</option>
+              </select>
+            </label>
+            <button class="button" type="submit">Save</button>
+          </form>
+          <div class="card">
+            <h3>Card</h3>
+            <p>White surface on paper in light mode, charcoal on near black in dark mode. A hairline border and the soft resume shadow.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="usage">
+        <h2>Use in a project</h2>
+        <p>Run <code>sh scripts/install.sh &lt;project&gt;</code>, which copies the tokens, base styles, fonts and logos into the project under <code>brand/</code> and the favicons to its root. Then link them before the project stylesheet and style with the semantic variables. Dark mode comes for free. A page that must stay light, like the resume, puts <code>data-theme="light"</code> on the <code>html</code> element.</p>
+        <pre><code>&lt;link rel="preload" href="./brand/fonts/Montserrat-Regular.woff2" as="font" type="font/woff2" crossorigin /&gt;
+&lt;link rel="preload" href="./brand/fonts/Montserrat-Bold.woff2" as="font" type="font/woff2" crossorigin /&gt;
+&lt;link rel="preload" href="./brand/fonts/SpaceMono-Bold.ttf" as="font" type="font/ttf" crossorigin /&gt;
+&lt;link rel="stylesheet" href="./brand/tokens.css" /&gt;
+&lt;link rel="stylesheet" href="./brand/base.css" /&gt;
+&lt;link rel="stylesheet" href="./style.css" /&gt;
+&lt;link rel="icon" type="image/svg+xml" href="./favicon.svg" /&gt;
+&lt;link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" /&gt;</code></pre>
+      </section>
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>This is the style guide for everything I publish under jor.dev: the logo, the colors, Montserrat and Space Mono, and the CSS tokens that give my sites one look in light and dark mode.</p>
+    <p class="site-footer-tagline">Provided free of charge, without tracking. For the love of the game.</p>
+    <p class="site-footer-meta">
+      <span>Made by <a href="https://jor.dev">Jor Sanders</a></span>
+      <a href="https://github.com/JorSanders/brand">Source on GitHub</a>
+      <a href="https://github.com/JorSanders/brand/issues">Found a problem?</a>
+    </p>
+  </footer>
+</body>
+
+</html>

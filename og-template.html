@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <title>Open Graph image</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="base.css" />
+  <style>
+    html, body { width: 1200px; height: 630px; overflow: hidden; }
+    body {
+      display: grid;
+      grid-template-rows: 1fr auto;
+      padding: 72px 80px;
+      background: var(--paper);
+    }
+    .text { align-self: center; }
+    h1 { font-size: 72px; line-height: 1.1; letter-spacing: var(--tracking-heading); margin: 0 0 24px; max-width: 1040px; }
+    p { font-size: 32px; line-height: 1.4; color: var(--text-muted); max-width: 980px; margin: 0; }
+    .wordmark { height: 48px; width: auto; }
+  </style>
+</head>
+<body>
+  <div class="text">
+    <h1 id="title">Title</h1>
+    <p id="description"></p>
+  </div>
+  <img class="wordmark" src="logo/wordmark.svg" alt="" />
+  <script>
+    const params = new URLSearchParams(location.search);
+    document.getElementById("title").textContent = params.get("title") || "jor.dev";
+    document.getElementById("description").textContent = params.get("description") || "";
+  </script>
+</body>
+</html>

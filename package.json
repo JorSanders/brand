@@ -1,0 +1,13 @@
+{
+  "name": "jor-dev-brand",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build:logos": "node scripts/build-logos.js",
+    "export:png": "sh scripts/export-png.sh"
+  },
+  "devDependencies": {
+    "fontkit": "^2.0.4"
+  }
+}

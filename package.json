@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "build:logos": "node scripts/build-logos.js",
-    "export:png": "sh scripts/export-png.sh"
+    "export:png": "sh scripts/export-png.sh",
+    "dev": "python3 -m http.server 6700"
   },
   "devDependencies": {
     "fontkit": "^2.0.4"

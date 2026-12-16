@@ -181,6 +181,14 @@ sh scripts/og-image.sh "Page title" "One sentence description" /path/to/project/
 
 `.button`, `.button-secondary`, `.button-outline`, `.card`, `.field`, `.input`, `.badge`, `.badge-primary`, `.badge-secondary`, and `.only-light` / `.only-dark` for theme aware images. Keep it at that. Project specific components live in the project.
 
+## Run locally
+
+```sh
+npm run dev
+```
+
+Then open http://localhost:6700 for the visual guide.
+
 ## Use in a project
 
 1. Run `sh scripts/install.sh <project directory>`. It copies `tokens.css`, `base.css`, `fonts/` and `logo/` into `<project>/brand/` and the favicon set to the project root. Run it again to pull in updates.

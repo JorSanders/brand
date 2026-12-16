@@ -121,7 +121,7 @@ Light 300 is for large introductory text only, it gets too thin at body sizes.
 ## Spacing and shape
 
 - Spacing scale in 0.25rem steps: `--space-1` to `--space-16`.
-- Radii: `--radius-sm` 0.125rem for images and inline code, `--radius` 0.375rem for cards and inputs, `--radius-lg` 0.75rem for large panels, `--radius-full` for buttons and badges. The app icon tile is 22 percent of its width.
+- Radii: `--radius-sm` 0.125rem for images and inline code, `--radius` 0.5rem (8px) for buttons, cards and inputs, `--radius-lg` 0.75rem for large panels, `--radius-full` only for badges and round things like dots. Buttons are never pills. The inner buttons of a segmented control use `--radius-sm` inside a `--radius` frame. The app icon tile is 22 percent of its width.
 - Borders are hairlines, `--border` at 8 percent black or 10 percent white.
 - One shadow, `--shadow`, the soft resume card shadow.
 

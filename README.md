@@ -11,7 +11,8 @@ Two sources shaped it. The resume (`../Resume`) gives the minimal layout, Montse
 - Type does the talking. Bold sentence case headings, small airy body text, four weights of one typeface. A title starts with one capital letter and that is it: never all caps, never title case.
 - Dark mode everywhere, following the system setting. The one exception is the resume, which is an A4 sheet and always stays light.
 - Accessible. WCAG AA contrast in both modes, visible focus rings, never color alone to convey meaning.
-- Feedback appears where you acted. Whatever shows up because of something you did (a result, a button for the next step, an error, a hint) appears next to that action, not somewhere else on the page. You should never have to look away from where you just clicked, typed or dragged to see what happened.
+- Feedback appears where you acted. Whatever shows up because of something you did (a result, a button for the next step, an error, a hint) appears next to that action, not somewhere else on the page. You should never have to look away from where you just clicked, typed, or dragged to see what happened.
+- Oxford comma. In a list of three or more, put a comma before the final and or or: red, white, and blue; cm, inches, or both.
 
 ## Hosting
 

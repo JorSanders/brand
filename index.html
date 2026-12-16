@@ -285,7 +285,7 @@
       display: block;
       height: 0.75rem;
       background: var(--primary-fill);
-      border-radius: var(--radius-sm);
+      border-radius: var(--radius);
     }
 
     .radii {
@@ -547,7 +547,7 @@
 
       <section id="spacing">
         <h2>Spacing and shape</h2>
-        <p>A 0.25rem spacing scale. Corners are barely rounded on buttons, cards and inputs, fully rounded only on badges, and 22 percent on the app icon.</p>
+        <p>A 0.25rem spacing scale. Corners are 8px everywhere. Buttons that sit together as a group, like a segmented control or a row of toggles, get the small 2px radius instead. Badges are fully rounded and the app icon is 22 percent.</p>
         <div class="grid">
           <div class="spacing-scale">
             <div><i style="width: 0.25rem"></i>--space-1 0.25rem</div>
@@ -563,7 +563,6 @@
           <div class="radii">
             <figure><i style="border-radius: var(--radius-sm)"></i><figcaption>--radius-sm</figcaption></figure>
             <figure><i style="border-radius: var(--radius)"></i><figcaption>--radius</figcaption></figure>
-            <figure><i style="border-radius: var(--radius-lg)"></i><figcaption>--radius-lg</figcaption></figure>
             <figure><i style="border-radius: var(--radius-full)"></i><figcaption>--radius-full</figcaption></figure>
           </div>
         </div>
@@ -583,7 +582,7 @@
           <span class="badge badge-primary">Primary</span>
           <span class="badge badge-secondary">Secondary</span>
           <a href="#components">A text link</a>
-          <span>Text with <mark style="background: var(--highlight); color: var(--on-highlight); padding: 0 0.2em; border-radius: var(--radius-sm)">a highlight</mark> inside.</span>
+          <span>Text with <mark style="background: var(--highlight); color: var(--on-highlight); padding: 0 0.2em; border-radius: var(--radius)">a highlight</mark> inside.</span>
         </div>
         <div class="grid">
           <form class="form-demo card" onsubmit="return false">

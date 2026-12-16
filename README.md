@@ -7,6 +7,7 @@ Two sources shaped it. The resume (`../Resume`) gives the minimal layout, Montse
 ## Principles
 
 - Minimal. Whitespace does the layout work. Hairline borders, one soft shadow, no gradients, no decoration without meaning.
+- Concise. As few words as possible. A page title is just the project name.
 - Color is sparse. Pages are ink on paper, or light text on near black. Turquoise marks what is interactive, pink is the dot and an occasional secondary accent, yellow is a rare highlight.
 - Type does the talking. Bold sentence case headings, small airy body text, four weights of one typeface. A title starts with one capital letter and that is it: never all caps, never title case.
 - Dark mode everywhere, following the system setting. The one exception is the resume, which is an A4 sheet and always stays light.

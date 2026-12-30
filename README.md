@@ -114,6 +114,7 @@ Montserrat, self hosted, weights 300, 400, 600 and 700. Preload the weights a pa
 | Sub heading, h3 | 1.25rem | 600 | sentence case, tracking 0.025em |
 | Label | 0.8125rem | 600 | muted, for table headers and form labels, never uppercase |
 | Body | 1rem | 400 | line height 1.6, max 65 characters per line |
+| Input text | 1rem, never below 16px | 400 | mobile Safari zooms the page when a focused input is smaller |
 | Small | 0.8125rem | 400 | line height 1.85 |
 | Role or label line | 0.8125rem | 600 | |
 

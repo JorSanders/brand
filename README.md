@@ -217,9 +217,10 @@ Content that has its own meaning keeps its own colors: the chess board in chess-
 
 | Project | Today | To do |
 | --- | --- | --- |
-| Resume | Montserrat, minimal, no accent color, light only | Add the favicon set, optionally the mark next to the name. Stays light, no dark mode |
-| game-sens | Already turquoise and pink, system font | Switch to tokens.css and Montserrat, replace the crosshair favicon or keep it and add the wordmark in the header |
-| qr-maker | Montserrat, resume style classes | Switch to tokens.css, add the icon set |
-| chess-sweeper | Blue accent, system font | Replace `--accent` with the tokens, keep the board colors |
-| Nightfarers, Sorceries | Dark game themes, system font | Keep the theme colors for content, use Montserrat and the tokens for chrome, add the mark |
+| Resume | Tokens, Montserrat, icon set, no accent color, light only | Nothing, the mark next to the name is optional. Stays light, no dark mode |
+| game-sens | Tokens, Montserrat, icon set, wordmark header | Nothing |
+| qr-maker | Tokens, Montserrat, icon set, wordmark header | Nothing |
+| chess-sweeper | Tokens for the chrome, own colors on the board | Nothing |
+| Nightfarers, Sorceries | Tokens and Montserrat for the chrome, own gold and tier colors for content | Nothing |
+| tape-measure-challenge, top2000-check, archeage-chronicles | Built on the brand from the start | Nothing |
 | ps-battery | Source of the palette | Nothing, the app icon stays as it is |
